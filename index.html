@@ -12,8 +12,17 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="stars" aria-hidden="true"></div>
   <div class="floating-hearts" aria-hidden="true"></div>
+
+  <nav class="story-nav" aria-label="Navegação da história">
+    <a href="#inicio">Início</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#carta">Carta</a>
+    <a href="#cartinhas">Cartinhas</a>
+    <a href="#final">Final</a>
+  </nav>
 
   <main>
     <section class="hero" id="inicio">
@@ -21,6 +30,11 @@
         <p class="eyebrow">17.12.2018 · nosso ponto de spawn</p>
         <h1>Feliz 7º Dia dos Namorados, meu Xiro.</h1>
         <p class="hero__type" id="typedText"></p>
+        <div class="hero__details" aria-label="Detalhes do nosso amor">
+          <span>7º Dia dos Namorados</span>
+          <span>19 lembranças</span>
+          <span>1 universo só nosso</span>
+        </div>
         <div class="hero__actions">
           <a href="#carta" class="btn btn--primary">Abrir minha carta</a>
           <a href="#fotos" class="btn btn--ghost">Ver nossas fotos</a>
@@ -43,6 +57,10 @@
         <div><strong>0</strong><span>dias</span></div>
         <div><strong>0</strong><span>horas</span></div>
       </div>
+      <div class="counter__next" aria-label="Progresso até o próximo aniversário de namoro">
+        <div class="counter__meter"><span id="anniversaryMeter"></span></div>
+        <p id="anniversaryText">Calculando o próximo capítulo...</p>
+      </div>
       <p class="soft">
         Eu sempre vou lembrar do exato dia em que a nossa história começou. Não foi só uma data:
         foi o começo do meu anime favorito, da minha grande aventura e do meu universo mais bonito.
@@ -61,6 +79,12 @@
       <div class="section-title">
         <p class="section-kicker">álbum dos nossos arcos</p>
         <h2>19 fotos para contar uma história que eu escolheria viver em qualquer universo</h2>
+      </div>
+      <div class="gallery__toolbar" aria-label="Controles da galeria">
+        <button class="tool-btn" id="shufflePhoto" type="button">Aleatória</button>
+        <button class="tool-btn" id="toggleAutoplay" type="button" aria-pressed="false">Slideshow</button>
+        <button class="tool-btn" id="openPhotoModal" type="button">Ampliar</button>
+        <span id="galleryIndex" aria-live="polite">01 / 19</span>
       </div>
       <div class="gallery__viewer card">
         <button class="round-btn" id="prevPhoto" aria-label="Foto anterior" type="button">‹</button>
@@ -100,6 +124,34 @@
         Obrigada por existir comigo. Obrigada por ser meu mozão, meu Xiro, meu amor. Eu te amo mais do
         que consigo escrever aqui, mas espero que este site guarde um pedacinho do tamanho do que eu sinto.
       </p>
+    </section>
+
+    <section class="notes reveal" id="cartinhas">
+      <div class="section-title">
+        <p class="section-kicker">cartinhas surpresa</p>
+        <h2>Pequenas mensagens para abrir quando bater saudade, preguiça ou vontade de rir</h2>
+      </div>
+      <div class="note-grid" aria-label="Cartinhas interativas">
+        <button class="note-card" data-title="Quando sentir saudade" data-note="Fecha os olhos e lembra: tem uma Camilli inteira torcendo por você, com vontade de te abraçar e fazer do seu dia um lugar mais leve." type="button">
+          <span>01</span>
+          <strong>Saudade</strong>
+        </button>
+        <button class="note-card" data-title="Quando o dia for pesado" data-note="Respira, meu amor. Nenhuma fase difícil muda o quanto você é importante pra mim. Eu fico do seu lado até o boss cair." type="button">
+          <span>02</span>
+          <strong>Fase difícil</strong>
+        </button>
+        <button class="note-card" data-title="Quando quiser carinho" data-note="Pedido aceito: beijo na testa, abraço apertado, cafuné e aquela paz gostosa de ficar juntinhos sem pressa." type="button">
+          <span>03</span>
+          <strong>Carinho</strong>
+        </button>
+        <button class="note-card" data-title="Quando quiser rir" data-note="Nosso humor é um patrimônio afetivo. Eu amo nossas piadas, nossos surtos e esse jeito de transformar qualquer coisa em cena especial." type="button">
+          <span>04</span>
+          <strong>Risada</strong>
+        </button>
+      </div>
+      <div class="note-message" id="noteMessage" aria-live="polite">
+        Escolha uma cartinha para revelar uma mensagem.
+      </div>
     </section>
 
     <section class="chapter-section reveal" id="capitulos">
@@ -188,7 +240,7 @@
       </div>
     </section>
 
-    <section class="final card reveal">
+    <section class="final card reveal" id="final">
       <div>
         <h2>Yago, eu te amo demais.</h2>
         <p>
@@ -213,6 +265,17 @@
         Obrigada por ser meu namorado, meu mozão e uma das partes mais bonitas da minha vida.
       </p>
       <strong>Eu te amo. Muito. Sempre.</strong>
+    </div>
+  </div>
+
+  <div class="modal modal--photo" id="photoModal" aria-hidden="true">
+    <div class="modal__content modal__content--photo">
+      <button class="modal__close" id="closePhotoModal" aria-label="Fechar foto ampliada" type="button">×</button>
+      <img id="modalPhoto" alt="Foto ampliada de Camilli e Yago" />
+      <div>
+        <h2 id="modalPhotoTitle">Capítulo</h2>
+        <p id="modalPhotoCaption">Legenda</p>
+      </div>
     </div>
   </div>
 
