@@ -98,6 +98,7 @@
         <button class="round-btn" id="nextPhoto" aria-label="Próxima foto" type="button">›</button>
       </div>
       <div class="thumbs" id="thumbs" aria-label="Miniaturas das 19 fotos"></div>
+      <div class="photo-story-grid" id="photoStoryGrid" aria-label="Todas as fotos em cartões de memória"></div>
     </section>
 
     <section class="card letter reveal" id="carta">
@@ -148,6 +149,22 @@
           <span>04</span>
           <strong>Risada</strong>
         </button>
+        <button class="note-card" data-title="Quando ganhar no FC 2026" data-note="Quero ver você brilhando no campo, fazendo jogada bonita e dizendo que agora o Brasil tem um novo melhor jogador." type="button">
+          <span>05</span>
+          <strong>FC 2026</strong>
+        </button>
+        <button class="note-card" data-title="Quando duvidar de si" data-note="Você é muito mais capaz do que imagina. Eu vejo sua inteligência, seu esforço e esse jeito lindo de aprender mesmo quando ninguém está olhando." type="button">
+          <span>06</span>
+          <strong>Confiança</strong>
+        </button>
+        <button class="note-card" data-title="Quando virar madrugada" data-note="Mesmo nas horas mais aleatórias, eu amo pensar que existe um nós dois atravessando sono, risada, conversa e carinho." type="button">
+          <span>07</span>
+          <strong>Madrugada</strong>
+        </button>
+        <button class="note-card" data-title="Quando pensar no futuro" data-note="Eu ainda quero viver muita coisa com você: planos, viagens, conquistas, domingos preguiçosos e muitos capítulos novos da nossa história." type="button">
+          <span>08</span>
+          <strong>Futuro</strong>
+        </button>
       </div>
       <div class="note-message" id="noteMessage" aria-live="polite">
         Escolha uma cartinha para revelar uma mensagem.
@@ -184,6 +201,24 @@
         <span>🧪</span>
         <h3>Rick and Morty</h3>
         <p>Em qualquer dimensão, linha do tempo ou portal absurdo, eu procuraria você de novo.</p>
+      </article>
+
+      <article class="ref-card pokemon">
+        <span>🎮</span>
+        <h3>Pokémon</h3>
+        <p>Você é meu lendário favorito: raro, forte, precioso e impossível de trocar por qualquer outro time.</p>
+      </article>
+
+      <article class="ref-card zelda">
+        <span>🗡️</span>
+        <h3>Zelda</h3>
+        <p>Se a vida vira templo cheio de puzzle, eu quero resolver tudo do seu lado, com coragem e coração.</p>
+      </article>
+
+      <article class="ref-card steam">
+        <span>⚽</span>
+        <h3>Steam + FC</h3>
+        <p>Agora a nossa saga também tem estádio, controle na mão e você rumo ao título de melhor jogador do Brasil.</p>
       </article>
     </section>
 
@@ -253,6 +288,57 @@
         <img data-photo="19" alt="Foto final do casal" />
         <figcaption>última foto da página, mas nunca o fim da história</figcaption>
       </figure>
+    </section>
+
+    <section class="gift-section reveal" id="presente">
+      <div class="section-title">
+        <p class="section-kicker">fase bônus desbloqueável</p>
+        <h2>Tem um presente escondido esperando por você</h2>
+      </div>
+
+      <button class="gift-box" id="giftBox" type="button" aria-expanded="false" aria-controls="giftContent">
+        <span class="gift-box__lid" aria-hidden="true"></span>
+        <span class="gift-box__ribbon" aria-hidden="true"></span>
+        <strong>Abra aqui seu presente!</strong>
+        <small>toque para abrir a embalagem</small>
+      </button>
+
+      <div class="gift-content card" id="giftContent" aria-hidden="true">
+        <div class="gift-content__image">
+          <img src="assets/fotos/Fc2026.jpg" alt="Imagem do EA Sports FC 2026" loading="lazy" decoding="async" />
+        </div>
+        <div class="gift-content__text">
+          <p class="section-kicker">presente revelado</p>
+          <h2>EA Sports FC 2026 é seu, meu amor.</h2>
+          <p>
+            Agora você vai poder ser o melhor jogador do Brasil, fazer golaço, montar carreira,
+            levantar taça e me contar cada vitória como se fosse final de Champions.
+          </p>
+          <div class="gift-steps" aria-label="Tutorial para resgatar o jogo">
+            <h3>Como receber seu joguinho</h3>
+            <ol>
+              <li>Às <strong>8h10</strong>, você vai receber um email avisando que ganhou o jogo.</li>
+              <li>Depois disso, é só acessar sua conta da <strong>Steam</strong>.</li>
+              <li>O jogo vai estar lá para você resgatar, instalar e começar a dominar o campo.</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+
+      <div class="birthday-secret card" id="birthdaySecret" aria-hidden="true">
+        <p class="section-kicker">e tem maissss...</p>
+        <h2>Soube que o aniversário de alguém está chegando... vamos lá?</h2>
+        <p class="secret-pop">Taram: uma dica do seu presente de aniversário.</p>
+        <p>
+          Eu te amo de um jeito enorme, Yago. Tenho muito orgulho de você, do quanto você é sábio,
+          curioso, inteligente e capaz de aprender coisas difíceis com uma calma que eu admiro demais.
+          Eu amo ver sua mente funcionando, amo sua forma de pensar, amo o homem que você é.
+        </p>
+        <p>
+          Seu próximo presente vai aumentar muito essa sabedoria e esse conhecimento que eu tanto amo em você.
+          É uma pista pequena, mas meu coração está grandão só de imaginar você descobrindo.
+        </p>
+      </div>
     </section>
   </main>
 

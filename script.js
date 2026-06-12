@@ -2,6 +2,7 @@ const startDate = new Date(2018, 11, 17);
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 let currentPhoto = 0;
 let galleryAutoplay = null;
+let secretTimer = null;
 
 const typedText = document.querySelector("#typedText");
 const phrases = [
@@ -189,6 +190,7 @@ function renderGallery() {
   const photoTitle = document.querySelector("#photoTitle");
   const photoCaption = document.querySelector("#photoCaption");
   const thumbs = document.querySelector("#thumbs");
+  const photoStoryGrid = document.querySelector("#photoStoryGrid");
   const galleryIndex = document.querySelector("#galleryIndex");
   const autoplayButton = document.querySelector("#toggleAutoplay");
 
@@ -257,6 +259,31 @@ function renderGallery() {
     });
     thumbs.appendChild(button);
   });
+
+  if (photoStoryGrid) {
+    photoStoryGrid.innerHTML = "";
+    PHOTOS.forEach((photo, index) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "photo-story-card";
+      card.setAttribute("aria-label", `Abrir ${photo.title} na galeria`);
+      card.innerHTML = `
+        <span>${String(photo.number).padStart(2, "0")}</span>
+        <img alt="${photo.title}" />
+        <strong>${photo.label}</strong>
+        <small>${photo.title}</small>
+      `;
+
+      setSmartPhoto(card.querySelector("img"), photo.number);
+      card.addEventListener("click", event => {
+        stopAutoplay();
+        showPhoto(index);
+        document.querySelector("#fotos")?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });
+        sparkAt(event.clientX || window.innerWidth / 2, event.clientY || window.innerHeight / 2);
+      });
+      photoStoryGrid.appendChild(card);
+    });
+  }
 
   document.querySelector("#prevPhoto")?.addEventListener("click", () => {
     stopAutoplay();
@@ -399,6 +426,29 @@ function setupNotes() {
   });
 }
 
+function setupGift() {
+  const giftBox = document.querySelector("#giftBox");
+  const giftContent = document.querySelector("#giftContent");
+  const birthdaySecret = document.querySelector("#birthdaySecret");
+  if (!giftBox || !giftContent || !birthdaySecret) return;
+
+  giftBox.addEventListener("click", event => {
+    giftBox.classList.add("is-open");
+    giftBox.setAttribute("aria-expanded", "true");
+    giftContent.classList.add("is-open");
+    giftContent.setAttribute("aria-hidden", "false");
+    sparkAt(event.clientX || window.innerWidth / 2, event.clientY || window.innerHeight / 2);
+    burstHearts(26);
+
+    clearTimeout(secretTimer);
+    secretTimer = setTimeout(() => {
+      birthdaySecret.classList.add("is-open");
+      birthdaySecret.setAttribute("aria-hidden", "false");
+      burstHearts(18);
+    }, prefersReducedMotion ? 0 : 1100);
+  });
+}
+
 function setupInteractions() {
   document.querySelector("#surpriseBtn")?.addEventListener("click", () => burstHearts(36));
 
@@ -489,6 +539,7 @@ document.addEventListener("DOMContentLoaded", () => {
   renderGallery();
   setupFloatingHearts();
   setupNotes();
+  setupGift();
   setupInteractions();
   setupScrollProgress();
   revealOnScroll();

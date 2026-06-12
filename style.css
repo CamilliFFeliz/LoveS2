@@ -503,7 +503,10 @@ p {
 .letter p,
 .chapter-card__text p:last-child,
 .ref-card p,
-.final p {
+.final p,
+.gift-content__text p,
+.gift-steps li,
+.birthday-secret p {
   color: var(--muted);
 }
 
@@ -568,6 +571,16 @@ p {
   align-items: center;
   gap: 12px;
   padding: 14px;
+}
+
+.gallery__viewer::before {
+  content: "";
+  position: absolute;
+  inset: 14px 58px auto;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, rgba(255, 209, 102, 0.7), transparent);
+  pointer-events: none;
 }
 
 .gallery__viewer figure {
@@ -650,6 +663,74 @@ p {
   color: var(--ink);
   font-size: 0.72rem;
   font-weight: 900;
+}
+
+.photo-story-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.photo-story-card {
+  position: relative;
+  min-height: 226px;
+  display: grid;
+  grid-template-rows: 138px auto auto;
+  gap: 7px;
+  padding: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.13), rgba(255, 255, 255, 0.05)),
+    rgba(255, 255, 255, 0.08);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.photo-story-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 209, 102, 0.8);
+  background:
+    linear-gradient(180deg, rgba(255, 209, 102, 0.18), rgba(255, 255, 255, 0.06)),
+    rgba(255, 255, 255, 0.08);
+}
+
+.photo-story-card span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  z-index: 1;
+  min-width: 34px;
+  min-height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 999px;
+  background: rgba(20, 6, 13, 0.74);
+  color: var(--gold);
+  font-size: 0.76rem;
+  font-weight: 900;
+}
+
+.photo-story-card img {
+  min-height: 0;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.photo-story-card strong {
+  color: var(--rose-2);
+  font-family: "Comfortaa", cursive;
+  font-size: 0.92rem;
+}
+
+.photo-story-card small {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.35;
 }
 
 .letter {
@@ -798,6 +879,18 @@ p {
   background: linear-gradient(140deg, rgba(126, 231, 214, 0.18), rgba(183, 31, 88, 0.18));
 }
 
+.pokemon {
+  background: linear-gradient(140deg, rgba(255, 92, 150, 0.2), rgba(255, 209, 102, 0.12));
+}
+
+.zelda {
+  background: linear-gradient(140deg, rgba(126, 231, 214, 0.2), rgba(255, 209, 102, 0.12));
+}
+
+.steam {
+  background: linear-gradient(140deg, rgba(158, 216, 255, 0.2), rgba(126, 231, 214, 0.12));
+}
+
 .polaroid-wall {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -896,6 +989,169 @@ p {
 .final__photo {
   min-height: 360px;
   transform: rotate(-1.4deg);
+}
+
+.gift-section {
+  margin-top: 44px;
+  min-height: calc(100vh - 120px);
+  padding-bottom: 56px;
+}
+
+.gift-box {
+  position: relative;
+  width: min(680px, 100%);
+  min-height: 260px;
+  display: grid;
+  place-items: center;
+  gap: 8px;
+  margin: 0 auto 22px;
+  padding: 34px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 24px), rgba(255, 209, 102, 0.9) calc(50% - 24px) calc(50% + 24px), transparent calc(50% + 24px)),
+    linear-gradient(180deg, rgba(126, 231, 214, 0.28), rgba(255, 92, 150, 0.2)),
+    #5f1533;
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  cursor: pointer;
+  text-align: center;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.gift-box:hover,
+.gift-box.is-open {
+  transform: translateY(-4px);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.4);
+}
+
+.gift-box__lid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 72px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+  background:
+    linear-gradient(90deg, transparent calc(50% - 24px), rgba(255, 209, 102, 0.95) calc(50% - 24px) calc(50% + 24px), transparent calc(50% + 24px)),
+    linear-gradient(135deg, rgba(255, 209, 102, 0.42), rgba(255, 159, 189, 0.48));
+  transform-origin: top center;
+  transition: transform 0.45s ease;
+}
+
+.gift-box.is-open .gift-box__lid {
+  transform: translateY(-22px) rotateX(38deg);
+}
+
+.gift-box__ribbon {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(transparent calc(50% - 20px), rgba(255, 209, 102, 0.92) calc(50% - 20px) calc(50% + 20px), transparent calc(50% + 20px));
+}
+
+.gift-box strong {
+  position: relative;
+  max-width: 520px;
+  color: var(--ink);
+  font-family: "Comfortaa", cursive;
+  font-size: 2.2rem;
+  line-height: 1.1;
+  text-shadow: 0 8px 28px rgba(0, 0, 0, 0.36);
+}
+
+.gift-box small {
+  position: relative;
+  color: var(--soft);
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.gift-content,
+.birthday-secret {
+  display: none;
+}
+
+.gift-content.is-open,
+.birthday-secret.is-open {
+  display: grid;
+}
+
+.gift-content {
+  grid-template-columns: minmax(0, 1.1fr) minmax(320px, 0.9fr);
+  gap: 22px;
+  align-items: center;
+  margin-top: 22px;
+  background:
+    linear-gradient(145deg, rgba(126, 231, 214, 0.13), rgba(255, 92, 150, 0.11)),
+    rgba(255, 255, 255, 0.08);
+}
+
+.gift-content__image {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius);
+  background: rgba(255, 255, 255, 0.08);
+  box-shadow: 0 18px 54px rgba(0, 0, 0, 0.25);
+}
+
+.gift-content__text {
+  min-width: 0;
+}
+
+.gift-content__text h2 {
+  margin-bottom: 12px;
+}
+
+.gift-steps {
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius);
+  background: rgba(20, 6, 13, 0.34);
+}
+
+.gift-steps h3 {
+  margin-bottom: 10px;
+  font-size: 1.2rem;
+}
+
+.gift-steps ol {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding-left: 22px;
+}
+
+.gift-steps strong {
+  color: var(--gold);
+}
+
+.birthday-secret {
+  margin-top: 18px;
+  border-color: rgba(255, 209, 102, 0.38);
+  background:
+    linear-gradient(135deg, rgba(255, 209, 102, 0.16), rgba(126, 231, 214, 0.12)),
+    rgba(255, 255, 255, 0.08);
+}
+
+.birthday-secret h2 {
+  margin-bottom: 12px;
+}
+
+.secret-pop {
+  display: inline-block;
+  width: fit-content;
+  margin: 12px 0 0;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--gold), var(--rose-2));
+  color: #391024 !important;
+  font-weight: 1000;
 }
 
 .heart {
@@ -1104,6 +1360,10 @@ p {
     height: 62vh;
   }
 
+  .photo-story-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .note-grid {
     grid-template-columns: 1fr 1fr;
   }
@@ -1148,6 +1408,19 @@ p {
   .final__photo {
     min-height: 440px;
   }
+
+  .gift-box {
+    min-height: 230px;
+    padding: 26px 18px;
+  }
+
+  .gift-box strong {
+    font-size: 1.65rem;
+  }
+
+  .gift-content {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 430px) {
@@ -1183,6 +1456,22 @@ p {
 
   .gallery__viewer img {
     height: 56vh;
+  }
+
+  .photo-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .photo-story-card {
+    grid-template-columns: 104px 1fr;
+    grid-template-rows: auto auto;
+    align-items: center;
+    min-height: 126px;
+  }
+
+  .photo-story-card img {
+    grid-row: 1 / 3;
+    height: 110px;
   }
 
   .note-grid {
