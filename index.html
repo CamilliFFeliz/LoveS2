@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ff5da8" />
+  <meta name="description" content="Site romântico de Dia dos Namorados para Yago, meu Xiro." />
+  <title>Para o Yago, meu Xiro 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="stars" aria-hidden="true"></div>
+  <div class="floating-hearts" aria-hidden="true"></div>
+
+  <main>
+    <section class="hero" id="inicio">
+      <div class="hero__glass reveal">
+        <p class="eyebrow">17.12.2018 · nosso ponto de spawn</p>
+        <h1>Feliz 7º Dia dos Namorados, meu Xiro.</h1>
+        <p class="hero__type" id="typedText"></p>
+        <div class="hero__actions">
+          <a href="#carta" class="btn btn--primary">Abrir minha carta</a>
+          <a href="#fotos" class="btn btn--ghost">Ver nossas fotos</a>
+          <button class="btn btn--ghost" id="surpriseBtn" type="button">Soltar corações</button>
+        </div>
+      </div>
+
+      <figure class="hero__polaroid reveal delay-1">
+        <img data-photo="1" alt="Foto principal de Camilli e Yago" />
+        <figcaption>meu mozão + eu</figcaption>
+      </figure>
+    </section>
+
+    <section class="counter card reveal">
+      <p class="section-kicker">Desde que começamos a namorar</p>
+      <h2>17 de dezembro de 2018</h2>
+      <div class="counter__grid" id="loveCounter">
+        <div><strong>0</strong><span>anos</span></div>
+        <div><strong>0</strong><span>meses</span></div>
+        <div><strong>0</strong><span>dias</span></div>
+        <div><strong>0</strong><span>horas</span></div>
+      </div>
+      <p class="soft">
+        Eu sempre vou lembrar do exato dia em que a nossa história começou. Não foi só uma data:
+        foi o começo do meu anime favorito, da minha grande aventura e do meu universo mais bonito.
+      </p>
+    </section>
+
+    <section class="photo-river reveal" aria-label="Fotos românticas espalhadas pelo site">
+      <div class="section-title">
+        <p class="section-kicker">um pedacinho de nós</p>
+        <h2>Antes da carta, só algumas lembranças para aquecer o coração</h2>
+      </div>
+      <div class="memory-strip" id="memoryStrip"></div>
+    </section>
+
+    <section class="gallery reveal" id="fotos">
+      <div class="section-title">
+        <p class="section-kicker">álbum dos nossos arcos</p>
+        <h2>19 fotos para contar uma história que eu escolheria viver em qualquer universo</h2>
+      </div>
+      <div class="gallery__viewer card">
+        <button class="round-btn" id="prevPhoto" aria-label="Foto anterior" type="button">‹</button>
+        <figure>
+          <img id="galleryPhoto" alt="Foto de Camilli e Yago" />
+          <figcaption>
+            <strong id="photoTitle">Capítulo</strong>
+            <span id="photoCaption">Legenda</span>
+          </figcaption>
+        </figure>
+        <button class="round-btn" id="nextPhoto" aria-label="Próxima foto" type="button">›</button>
+      </div>
+      <div class="thumbs" id="thumbs" aria-label="Miniaturas das 19 fotos"></div>
+    </section>
+
+    <section class="card letter reveal" id="carta">
+      <p class="section-kicker">carta para o meu mozão</p>
+      <h2>Yago, meu Xiro, meu lugar favorito.</h2>
+      <p>
+        Hoje é o nosso 7º Dia dos Namorados, e mesmo depois de tanto tempo eu ainda sinto aquele carinho
+        absurdo de olhar pra você e pensar: “é ele”. Eu te amo demais. Amo sua presença, seu sorriso,
+        seu jeito, nossas brincadeiras, nossas fases, nossos planos e até nossos pequenos caos.
+      </p>
+      <p>
+        Eu sempre vou me lembrar do exato dia em que começamos a namorar: <strong>17.12.2018</strong>.
+        Esse dia ficou salvo em mim como um checkpoint impossível de perder. Foi ali que começou uma
+        aventura que, pra mim, tem mais coração que qualquer saga. Se a vida fosse One Piece, você seria
+        meu companheiro de tripulação, meu lar no navio e o tesouro que eu nem sabia que estava procurando.
+      </p>
+      <p>
+        Com você, até os dias comuns viram episódio especial. Às vezes somos meio Kazuma e Aqua, meio
+        bagunça, meio drama, meio risada sem sentido, mas sempre com uma energia nossa. E quando o mundo
+        fica estranho demais, tipo uma viagem maluca de Rick and Morty, eu ainda escolheria atravessar
+        qualquer portal segurando sua mão.
+      </p>
+      <p>
+        Obrigada por existir comigo. Obrigada por ser meu mozão, meu Xiro, meu amor. Eu te amo mais do
+        que consigo escrever aqui, mas espero que este site guarde um pedacinho do tamanho do que eu sinto.
+      </p>
+    </section>
+
+    <section class="chapter-section reveal" id="capitulos">
+      <div class="section-title">
+        <p class="section-kicker">capítulos especiais</p>
+        <h2>Algumas fotos viram cartões de memória no meio da nossa aventura</h2>
+      </div>
+      <div class="chapter-grid" id="chapterGrid"></div>
+    </section>
+
+    <section class="references reveal">
+      <div class="section-title">
+        <p class="section-kicker">modo geek ativado</p>
+        <h2>Porque amar você é viver no melhor crossover</h2>
+      </div>
+
+      <article class="ref-card onepiece">
+        <span>🏴‍☠️</span>
+        <h3>One Piece</h3>
+        <p>Você é meu tesouro, meu porto seguro e minha tripulação favorita. Eu atravessaria qualquer Grand Line por nós.</p>
+      </article>
+
+      <article class="ref-card konosuba">
+        <span>✨</span>
+        <h3>KonoSuba</h3>
+        <p>Nosso romance tem risada, caos, drama desnecessário e muita sorte por eu ter você na minha party.</p>
+      </article>
+
+      <article class="ref-card rick">
+        <span>🧪</span>
+        <h3>Rick and Morty</h3>
+        <p>Em qualquer dimensão, linha do tempo ou portal absurdo, eu procuraria você de novo.</p>
+      </article>
+    </section>
+
+    <section class="polaroid-wall-section reveal">
+      <div class="section-title">
+        <p class="section-kicker">parede de lembranças</p>
+        <h2>Fotos espalhadas como se fossem bilhetinhos no quarto</h2>
+      </div>
+      <div class="polaroid-wall" id="polaroidWall"></div>
+    </section>
+
+    <section class="quest card reveal">
+      <p class="section-kicker">mini quest do amor</p>
+      <h2>Escolha uma rota, Xiro</h2>
+      <div class="quest__buttons">
+        <button data-message="Rota desbloqueada: beijo na testa, abraço apertado e muito carinho da sua Camilli." type="button">Rota fofinha</button>
+        <button data-message="Rota desbloqueada: episódio filler de preguiça, comida gostosa e maratona juntinhos." type="button">Rota anime</button>
+        <button data-message="Rota desbloqueada: aventura interdimensional, mas com volta obrigatória pro meu colo." type="button">Rota portal</button>
+      </div>
+      <p id="questResult">Toque em uma opção para desbloquear uma mensagem.</p>
+    </section>
+
+    <section class="timeline reveal">
+      <div class="section-title">
+        <p class="section-kicker">nossa linha do tempo</p>
+        <h2>Do primeiro sim até todos os próximos “eu te amo”</h2>
+      </div>
+      <div class="timeline__item">
+        <div>
+          <strong>17.12.2018</strong>
+          <p>O início oficial do nosso namoro. O dia que eu nunca vou esquecer.</p>
+        </div>
+        <img data-photo="16" alt="Lembrança do nosso começo" />
+      </div>
+      <div class="timeline__item">
+        <div>
+          <strong>Todos os anos depois</strong>
+          <p>A gente cresceu, mudou cabelo, estilo, fase e cenário, mas continuou escolhendo ficar.</p>
+        </div>
+        <img data-photo="17" alt="Lembrança dos nossos anos juntos" />
+      </div>
+      <div class="timeline__item">
+        <div>
+          <strong>Hoje</strong>
+          <p>Nosso 7º Dia dos Namorados. Mais uma página linda da nossa história.</p>
+        </div>
+        <img data-photo="18" alt="Foto atual de Camilli e Yago" />
+      </div>
+      <div class="timeline__item timeline__item--final">
+        <div>
+          <strong>Próximos capítulos</strong>
+          <p>Mais risadas, mais fotos, mais planos e mais versões de nós dois para amar.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="final card reveal">
+      <div>
+        <h2>Yago, eu te amo demais.</h2>
+        <p>
+          Que este site seja nosso mini Thousand Sunny, nosso diário de quest, nosso portalzinho particular.
+          Meu amor por você não cabe em pixel, mas eu tentei colocar um universo inteiro aqui.
+        </p>
+        <button class="btn btn--primary" id="finalBtn" type="button">Clique para receber amor</button>
+      </div>
+      <figure class="final__photo">
+        <img data-photo="19" alt="Foto final do casal" />
+        <figcaption>última foto da página, mas nunca o fim da história</figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <div class="modal" id="loveModal" aria-hidden="true">
+    <div class="modal__content">
+      <button class="modal__close" id="closeModal" aria-label="Fechar" type="button">×</button>
+      <h2>Mensagem secreta desbloqueada</h2>
+      <p>
+        Xiro, eu escolheria você em qualquer arco, qualquer universo e qualquer temporada.
+        Obrigada por ser meu namorado, meu mozão e uma das partes mais bonitas da minha vida.
+      </p>
+      <strong>Eu te amo. Muito. Sempre.</strong>
+    </div>
+  </div>
+
+  <script src="photos.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
